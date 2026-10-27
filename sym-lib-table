@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "p4_devkit")(type "KiCad")(uri "${KIPRJMOD}/lib/p4_devkit.kicad_sym")(options "")(descr "P4 devboard parts from LCSC"))
+  (lib (name "espressif_p4")(type "KiCad")(uri "${KIPRJMOD}/lib/espressif_p4.kicad_sym")(options "")(descr "ESP32-P4X v3 bare chip from espressif/kicad-libraries, converted to KiCad 9"))
+)
