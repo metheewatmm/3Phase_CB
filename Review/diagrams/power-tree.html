@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BreakerPCB power tree</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f5f5f5; --color-ink: #2d3142; --color-muted: #4f5d75; --color-accent: #bf4520;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+           min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1320px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+               text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+         letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · BreakerPCB review</p>
+    <h1>Power tree</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 1280 584" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="power-tree-title power-tree-desc">
+<title id="power-tree-title">BreakerPCB power tree</title>
+<desc id="power-tree-desc">Power tree: PoE through the isolated flyback and USB VBUS are ORed onto the +5 V rail, which feeds the actuator and a 3.3 V buck that in turn feeds the logic loads and the ESP32-P4 core DC-DC.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<!-- zones -->
+
+<!-- arrows -->
+<path d="M 192,160 H 264" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 464,160 H 612 Q 620,160 620,168 V 240" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M 192,272 H 536" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 704,272 H 776" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 620,304 V 384" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+<path d="M 944,272 H 1016" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 860,304 V 384" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 944,416 H 1016" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<!-- arrow labels -->
+<rect x="504.0" y="140" width="68" height="12" rx="2" fill="#f5f5f5"/>
+<text x="538" y="149" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">VOUT ≈ 5 V</text>
+<rect x="202.0" y="140" width="52" height="12" rx="2" fill="#f5f5f5"/>
+<text x="228" y="149" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">44–57 V</text>
+<rect x="334.0" y="252" width="60" height="12" rx="2" fill="#f5f5f5"/>
+<text x="364" y="261" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">USB0/1_5V</text>
+<rect x="726.0" y="252" width="28" height="12" rx="2" fill="#f5f5f5"/>
+<text x="740" y="261" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">+5V</text>
+<rect x="628" y="338" width="28" height="12" rx="2" fill="#f5f5f5"/>
+<text x="642.0" y="347" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">+5V</text>
+<rect x="966.0" y="252" width="28" height="12" rx="2" fill="#f5f5f5"/>
+<text x="980" y="261" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">3V3</text>
+<rect x="868" y="338" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="896.0" y="347" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">3.3 V IN</text>
+<rect x="958.0" y="396" width="44" height="12" rx="2" fill="#f5f5f5"/>
+<text x="980" y="405" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">≈1.1 V</text>
+<!-- nodes -->
+<rect x="40" y="128" width="152" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="128" width="152" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<rect x="48" y="134" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+<text x="62.0" y="143" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RJ45</text>
+<text x="116.0" y="168.5" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">RJ45 magjack</text>
+<text x="116.0" y="183.5" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">RJ1 · 802.3at PoE+</text>
+<rect x="264" y="120" width="200" height="80" rx="6" fill="#f5f5f5"/>
+<rect x="264" y="120" width="200" height="80" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<rect x="272" y="126" width="24" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+<text x="284.0" y="135" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">POE</text>
+<text x="364.0" y="162.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PD + isolated flyback</text>
+<text x="364.0" y="177.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">TPS23731 · Class 4</text>
+<text x="364.0" y="190.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">≈22 W · 1500 V barrier</text>
+<rect x="40" y="240" width="152" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="240" width="152" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<rect x="48" y="246" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+<text x="60.0" y="255" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">USB</text>
+<text x="116.0" y="280.5" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">USB-C J1 · J2</text>
+<text x="116.0" y="295.5" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">VBUS 5 V (debug)</text>
+<rect x="536" y="240" width="168" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="536" y="240" width="168" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="544" y="246" width="20" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="554.0" y="255" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OR</text>
+<text x="620.0" y="280.5" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">5 V ideal-diode OR</text>
+<text x="620.0" y="295.5" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PNP mirror + PMOS ×3</text>
+<rect x="536" y="384" width="168" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="536" y="384" width="168" height="64" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="544" y="390" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+<text x="556.0" y="399" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OUT</text>
+<text x="620.0" y="424.5" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Breaker actuator</text>
+<text x="620.0" y="439.5" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">out of scope</text>
+<rect x="776" y="240" width="168" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="776" y="240" width="168" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="784" y="246" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="798.0" y="255" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">BUCK</text>
+<text x="860.0" y="280.5" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3.3 V buck</text>
+<text x="860.0" y="295.5" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">TPS62933 · 3 A</text>
+<rect x="1016" y="232" width="208" height="80" rx="6" fill="#f5f5f5"/>
+<rect x="1016" y="232" width="208" height="80" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="1024" y="238" width="28" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+<text x="1038.0" y="247" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LOAD</text>
+<text x="1120.0" y="267.5" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3.3 V loads</text>
+<text x="1120.0" y="282.5" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">P4 I/O · flash · PHY</text>
+<text x="1120.0" y="295.5" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">AMC3330 ×3 · ADE9430</text>
+<text x="1120.0" y="308.5" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">CH343P</text>
+<rect x="776" y="384" width="168" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="776" y="384" width="168" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="784" y="390" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="798.0" y="399" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DCDC</text>
+<text x="860.0" y="424.5" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Core DC-DC</text>
+<text x="860.0" y="439.5" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">TLV62569 · EN/FB by P4</text>
+<rect x="1016" y="384" width="208" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="1016" y="384" width="208" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="1024" y="390" width="28" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+<text x="1038.0" y="399" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LOAD</text>
+<text x="1120.0" y="424.5" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ESP32-P4 core</text>
+<text x="1120.0" y="439.5" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ESP_VDD_HP 0.99–1.3 V</text>
+<!-- callouts and legend -->
+<text x="1224" y="488" fill="#bf4520" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">MCU-01: today this rail is wired to 3.3 V</text>
+<path d="M 1120,476 V 452" fill="none" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,3"/>
+<circle cx="1120" cy="452" r="2" fill="#bf4520"/>
+<line x1="40" y1="520" x2="1240" y2="520" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="40" y="536" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="40" y="552" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="60" y="560" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Main source (PoE)</text>
+<rect x="172" y="552" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="192" y="560" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Converter / switch</text>
+<rect x="308" y="552" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="328" y="560" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Load</text>
+<rect x="376" y="552" width="14" height="10" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="396" y="560" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Connector</text>
+<rect x="468" y="552" width="14" height="10" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="488" y="560" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Debug input</text>
+<rect x="572" y="552" width="14" height="10" rx="2" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="592" y="560" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Out of scope</text>
+<line x1="680" y1="557" x2="708" y2="557" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<text x="716" y="560" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">PoE power path</text>
+<line x1="812" y1="557" x2="840" y2="557" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="848" y="560" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Power rail</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>
